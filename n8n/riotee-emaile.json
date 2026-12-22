@@ -1,0 +1,93 @@
+{
+  "name": "Riotee: wysyłka emaili",
+  "nodes": [
+    {
+      "id": "a1f0c1de-0001-4000-8000-000000000001",
+      "name": "Email ze sklepu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5b1c7a52-9e0b-4f43-9a35-1f0b7f3f6a10",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "riotee-email",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "noData",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1f0c1de-0002-4000-8000-000000000002",
+      "name": "Przygotuj logo",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "body.logo",
+        "binaryPropertyName": "riotee-logo",
+        "options": {
+          "fileName": "riotee.png",
+          "mimeType": "image/png"
+        }
+      }
+    },
+    {
+      "id": "a1f0c1de-0003-4000-8000-000000000003",
+      "name": "Wyślij z Gmaila",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "={{ $('Email ze sklepu').item.json.body.od }}",
+        "toEmail": "={{ $('Email ze sklepu').item.json.body.do }}",
+        "subject": "={{ $('Email ze sklepu').item.json.body.temat }}",
+        "emailFormat": "both",
+        "text": "={{ $('Email ze sklepu').item.json.body.tekst }}",
+        "html": "={{ $('Email ze sklepu').item.json.body.html }}",
+        "options": {
+          "appendAttribution": false,
+          "attachments": "riotee-logo"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Email ze sklepu": {
+      "main": [
+        [
+          {
+            "node": "Przygotuj logo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Przygotuj logo": {
+      "main": [
+        [
+          {
+            "node": "Wyślij z Gmaila",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

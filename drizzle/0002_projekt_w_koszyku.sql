@@ -1,0 +1,2 @@
+ALTER TABLE "pozycja_koszyka" ADD COLUMN "projekt_id" text;--> statement-breakpoint
+ALTER TABLE "pozycja_koszyka" ADD CONSTRAINT "pozycja_koszyka_projekt_id_projekt_id_fk" FOREIGN KEY ("projekt_id") REFERENCES "public"."projekt"("id") ON DELETE cascade ON UPDATE no action;
